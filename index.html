@@ -118,6 +118,41 @@ h1{font:800 27px/1.15 Montserrat,Inter,sans-serif;letter-spacing:-.01em;color:va
 @keyframes shine{0%{left:-60%}35%,100%{left:130%}}
 @keyframes nudge{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(3px)}90%{transform:translateY(-1px)}}
 @keyframes ring{0%,82%,100%{transform:rotate(0)}85%{transform:rotate(-14deg)}88%{transform:rotate(12deg)}91%{transform:rotate(-9deg)}94%{transform:rotate(6deg)}97%{transform:rotate(-2deg)}}
+
+/* hero ustidagi yozuv */
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to top,rgba(20,28,39,.55),transparent);pointer-events:none}
+.hero figcaption{position:absolute;left:12px;bottom:12px;z-index:1;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.94);color:var(--ink);font:600 12.5px/1 Inter,sans-serif;padding:8px 11px 8px 9px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.hero figcaption svg{width:15px;height:15px;color:var(--orange)}
+/* katalog: narxlar belgisi */
+.btn.cat .tag{display:inline-block;margin-bottom:5px;background:#fff;color:var(--orange);font:800 10px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:6px}
+/* afzalliklar */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.why div{background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:14px 13px 13px;transition:transform .2s,box-shadow .2s}
+.why div:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(30,42,58,.08)}
+.why i{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--orange);color:#fff;margin-bottom:10px;box-shadow:0 6px 14px rgba(242,86,14,.28)}
+.why i svg{width:20px;height:20px}
+.why b{display:block;font:700 14px/1.25 Inter,sans-serif;color:var(--ink)}
+.why p{margin-top:4px;font-size:12.5px;line-height:1.45;color:var(--soft)}
+/* do'kon ichi galereyasi */
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:12px -20px 0;padding:2px 20px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:none;width:72%;max-width:300px;aspect-ratio:4/5;border-radius:14px;overflow:hidden;scroll-snap-align:start;background:var(--chip);box-shadow:0 6px 18px rgba(30,42,58,.10)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.04)}
+.galnav{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.galnav small{color:var(--muted);font-size:12.5px}
+.dots{display:flex;gap:6px}
+.dots span{width:6px;height:6px;border-radius:99px;background:#d4dae3;transition:width .25s,background .25s}
+.dots span.on{width:18px;background:var(--orange)}
+/* bo'limlar: raqamli kafellar */
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.cats span{display:flex;align-items:center;gap:10px;min-height:52px;background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:13px;font-weight:600;line-height:1.25;color:var(--ink);transition:border-color .2s,background .2s}
+.cats span:hover{background:var(--tint);border-color:rgba(242,86,14,.35)}
+.cats em{flex:none;font:800 13px/1 Montserrat,sans-serif;font-style:normal;color:var(--orange);min-width:20px}
+.cats span:last-child:nth-child(odd){grid-column:1/-1}
+/* pastki qism ustidagi diagonal chiziqli bezak */
+.stripe{height:10px;margin-top:32px;background:repeating-linear-gradient(-45deg,var(--orange) 0 12px,var(--navy) 12px 24px)}
+.foot{margin-top:0}
 @media (max-width:979px){.foot{padding-bottom:calc(18px + 72px)}}
 @media (min-width:980px){
   body{background:radial-gradient(1100px 600px at 15% 0%,#ffe6da 0,transparent 55%),radial-gradient(900px 600px at 90% 100%,#dfe6f0 0,transparent 60%),var(--page)}
@@ -141,7 +176,7 @@ h1{font:800 27px/1.15 Montserrat,Inter,sans-serif;letter-spacing:-.01em;color:va
     <span class="badge"><i></i>Har kuni <b>ochiq</b></span>
   </header>
 
-  <figure class="hero"><img src="assets/dokon.jpg" alt="Domfix do'koni, Toshkent" width="1500" height="732"></figure>
+  <figure class="hero"><img src="assets/dokon.jpg" alt="Domfix do'koni, Toshkent" width="1500" height="732"><figcaption><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Toshkent · Paviliyon</figcaption></figure>
 
   <section class="intro">
     <div class="bar"></div>
@@ -158,7 +193,7 @@ h1{font:800 27px/1.15 Montserrat,Inter,sans-serif;letter-spacing:-.01em;color:va
   <nav class="links">
     <a class="btn cat" href="Domfix-katalog-RU.pdf" target="_blank" rel="noopener">
       <span class="cover"><img src="assets/katalog-muqova.jpg" alt="" width="104" height="146"></span>
-      <span class="tx"><b>Do'kon katalogi</b><small>Rus tilida · PDF · 11 bet · 6,0 MB — ochish yoki yuklab olish</small></span>
+      <span class="tx"><span class="tag">Narxlari bilan</span><b>Do'kon katalogi</b><small>Rus tilida · PDF · 11 bet · 6,0 MB — ochish yoki yuklab olish</small></span>
       <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg>
     </a>
     <a class="btn tel1" href="tel:+998900022207">
@@ -209,6 +244,22 @@ h1{font:800 27px/1.15 Montserrat,Inter,sans-serif;letter-spacing:-.01em;color:va
   </nav>
 
   <section class="sec rv">
+    <h2>Nima uchun Domfix</h2>
+    <div class="why">
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5m16 15V5M4 9h16M4 14h16"/></svg></i><b>Ochiq javon</b><p>Mahsulotni qo'lga olib, o'lchami va sifatini o'zingiz ko'rasiz.</p></div>
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></i><b>Yetkazib berish</b><p>Og'ir va katta tovarni Toshkent bo'ylab yetkazamiz.</p></div>
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.8 4.4-2.3 1.4a11 11 0 0 0 6.2 6.2l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg></i><b>Telefon orqali buyurtma</b><p>Ro'yxatni ayting — yig'ib qo'yamiz yoki obyektga yuboramiz.</p></div>
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></i><b>Ustalar uchun zaxira</b><p>Ko'p ishlatiladigan pozitsiyalar omborda doim bor.</p></div>
+    </div>
+  </section>
+
+  <section class="sec rv">
+    <h2>Do'kon ichi</h2>
+    <div class="gal" id="gal"><figure><img src="assets/ichki-1.jpg" alt="Domfix do'koni ichi, 1-surat" width="600" height="750" loading="lazy"></figure><figure><img src="assets/ichki-2.jpg" alt="Domfix do'koni ichi, 2-surat" width="600" height="750" loading="lazy"></figure><figure><img src="assets/ichki-3.jpg" alt="Domfix do'koni ichi, 3-surat" width="600" height="750" loading="lazy"></figure><figure><img src="assets/ichki-4.jpg" alt="Domfix do'koni ichi, 4-surat" width="600" height="750" loading="lazy"></figure><figure><img src="assets/ichki-5.jpg" alt="Domfix do'koni ichi, 5-surat" width="600" height="750" loading="lazy"></figure><figure><img src="assets/ichki-6.jpg" alt="Domfix do'koni ichi, 6-surat" width="600" height="750" loading="lazy"></figure><figure><img src="assets/ichki-7.jpg" alt="Domfix do'koni ichi, 7-surat" width="600" height="750" loading="lazy"></figure><figure><img src="assets/ichki-8.jpg" alt="Domfix do'koni ichi, 8-surat" width="600" height="750" loading="lazy"></figure></div>
+    <div class="galnav"><small>Surib ko'ring →</small><div class="dots" id="dots"><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+  </section>
+
+  <section class="sec rv">
     <h2>Ma'lumot</h2>
     <dl class="info">
       <div><dt>Manzil</dt><dd>Toshkent shahri, Paviliyon · <a class="map" href="https://www.google.com/maps?q=41.354222,69.350306" target="_blank" rel="noopener">xaritada</a></dd></div>
@@ -223,9 +274,10 @@ h1{font:800 27px/1.15 Montserrat,Inter,sans-serif;letter-spacing:-.01em;color:va
 
   <section class="sec rv">
     <h2>Bo'limlar</h2>
-    <div class="chips"><span>Mahkamlagich va metizlar</span><span>Qo'l asboblari</span><span>Elektr asboblar va jihozlar</span><span>Bo'yoq va suvoq</span><span>Germetik va yelimlar</span><span>Elektrika</span><span>Santexnika</span><span>Bog' va xo'jalik</span><span>Maishiy va avtokimyo</span><span>Himoya vositalari</span></div>
+    <div class="cats"><span><em>01</em>Mahkamlagich va metizlar</span><span><em>02</em>Qo'l asboblari</span><span><em>03</em>Elektr asboblar va jihozlar</span><span><em>04</em>Bo'yoq va suvoq</span><span><em>05</em>Germetik va yelimlar</span><span><em>06</em>Elektrika</span><span><em>07</em>Santexnika</span><span><em>08</em>Bog' va xo'jalik</span><span><em>09</em>Maishiy va avtokimyo</span><span><em>10</em>Himoya vositalari</span></div>
   </section>
 
+  <div class="stripe"></div>
   <footer class="foot rv"><span>SIFAT · TANLOV · ISHONCH</span><img src="assets/logo.svg" alt="" width="66" height="22"></footer>
 </main>
 
@@ -242,6 +294,8 @@ h1{font:800 27px/1.15 Montserrat,Inter,sans-serif;letter-spacing:-.01em;color:va
 
 <script>
 (function(){
+  var gal=document.getElementById('gal'), dots=document.querySelectorAll('#dots span');
+  if(gal&&dots.length){gal.addEventListener('scroll',function(){var f=gal.querySelector('figure');if(!f)return;var w=f.getBoundingClientRect().width+10;var i=Math.min(dots.length-1,Math.round(gal.scrollLeft/w));dots.forEach(function(d,k){d.classList.toggle('on',k===i)})},{passive:true});}
   var rv=document.querySelectorAll('.rv');
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
