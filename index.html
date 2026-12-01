@@ -74,6 +74,9 @@ h1{font:800 27px/1.15 Montserrat,Inter,sans-serif;letter-spacing:-.01em}
 .info div:first-child{border-top:1px solid var(--line)}
 .info dt{flex:none;width:96px;font:700 10.5px/20px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
 .info dd{font-weight:500;color:#fff}
+.mapbox{position:relative;margin-top:14px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--navy-2);height:240px}
+.mapbox iframe{display:block;width:100%;height:100%;border:0}
+.mapgo{position:absolute;left:10px;top:10px;background:var(--orange);color:#fff;font-weight:600;font-size:13.5px;padding:8px 12px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .info a.map{color:var(--orange);text-decoration:underline;text-underline-offset:3px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chips span{font-size:13px;font-weight:500;color:#e3e8ef;border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:7px 12px}
@@ -156,7 +159,7 @@ h1{font:800 27px/1.15 Montserrat,Inter,sans-serif;letter-spacing:-.01em}
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
         <b>Google xarita</b>
       </a>
-      <a class="btn" href="https://yandex.uz/maps/?pt=69.350306,41.354222&amp;z=17&amp;l=map" target="_blank" rel="noopener">
+      <a class="btn" href="https://yandex.uz/maps/?ll=69.350306,41.354222&amp;pt=69.350306,41.354222&amp;z=17&amp;l=map" target="_blank" rel="noopener">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
         <b>Yandex xarita</b>
       </a>
@@ -176,10 +179,14 @@ h1{font:800 27px/1.15 Montserrat,Inter,sans-serif;letter-spacing:-.01em}
   <section class="sec">
     <h2>Ma'lumot</h2>
     <dl class="info">
-      <div><dt>Manzil</dt><dd>Toshkent shahri · <a class="map" href="https://www.google.com/maps?q=41.354222,69.350306" target="_blank" rel="noopener">xaritada</a></dd></div>
+      <div><dt>Manzil</dt><dd>Toshkent shahri, Paviliyon · <a class="map" href="https://www.google.com/maps?q=41.354222,69.350306" target="_blank" rel="noopener">xaritada</a></dd></div>
       <div><dt>Ish vaqti</dt><dd>Har kuni</dd></div>
       <div><dt>Yetkazish</dt><dd>Toshkent bo'ylab</dd></div>
     </dl>
+    <div class="mapbox">
+      <iframe src="https://yandex.uz/map-widget/v1/?ll=69.350306%2C41.354222&amp;z=16&amp;pt=69.350306%2C41.354222%2Cpm2orm&amp;lang=uz_UZ" title="Domfix xaritada" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <a class="mapgo" href="https://yandex.uz/maps/?ll=69.350306,41.354222&amp;pt=69.350306,41.354222&amp;z=17&amp;l=map" target="_blank" rel="noopener">Yo'l topish ›</a>
+    </div>
   </section>
 
   <section class="sec">
